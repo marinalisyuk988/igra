@@ -58,6 +58,37 @@ function end(){
 }
 function boom(bx,by,col){for(let i=0;i<10;i++)pt.push({x:bx,y:by,vx:(Math.random()-0.5)*6,vy:(Math.random()-0.5)*6,c:col,a:1})}
 function pop(px,py,txt,col,big){ft.push({x:px,y:py,t:txt,c:col,a:1,b:big})}
+function drawCat(bx,by,r){
+  x.save();
+  x.translate(bx,by);
+  // Ушки
+  x.fillStyle='#ff9f1c';
+  x.beginPath();x.moveTo(-r*0.85,-r*0.3);x.lineTo(-r*0.55,-r*1.25);x.lineTo(-r*0.1,-r*0.7);x.fill();
+  x.beginPath();x.moveTo(r*0.85,-r*0.3);x.lineTo(r*0.55,-r*1.25);x.lineTo(r*0.1,-r*0.7);x.fill();
+  // Розовая серединка ушек
+  x.fillStyle='#ffbf69';
+  x.beginPath();x.moveTo(-r*0.68,-r*0.42);x.lineTo(-r*0.52,-r*1.0);x.lineTo(-r*0.22,-r*0.65);x.fill();
+  x.beginPath();x.moveTo(r*0.68,-r*0.42);x.lineTo(r*0.52,-r*1.0);x.lineTo(r*0.22,-r*0.65);x.fill();
+  // Мордочка
+  x.fillStyle='#ff9f1c';
+  x.beginPath();x.arc(0,0,r,0,7);x.fill();
+  x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
+  // Глазки
+  x.fillStyle='#1a1a2e';
+  x.beginPath();x.arc(-r*0.35,-r*0.1,2.3,0,7);x.arc(r*0.35,-r*0.1,2.3,0,7);x.fill();
+  // Носик
+  x.fillStyle='#ff5d8f';
+  x.beginPath();x.moveTo(-3,r*0.18);x.lineTo(3,r*0.18);x.lineTo(0,r*0.35);x.fill();
+  // Усики
+  x.strokeStyle='#fff';x.lineWidth=1.2;
+  x.beginPath();
+  x.moveTo(-r*0.5,r*0.2);x.lineTo(-r*1.15,r*0.1);
+  x.moveTo(-r*0.5,r*0.35);x.lineTo(-r*1.15,r*0.42);
+  x.moveTo(r*0.5,r*0.2);x.lineTo(r*1.15,r*0.1);
+  x.moveTo(r*0.5,r*0.35);x.lineTo(r*1.15,r*0.42);
+  x.stroke();
+  x.restore();
+}
 function upd(){
   const w=gw();
   bg.forEach(s=>{
@@ -69,15 +100,15 @@ function upd(){
   if(st!==1)return;if(lt>0)lt--;if(cd>0)cd--;
   if(cd<=0){
     let rnd=Math.random();
-    let bm=rnd<Math.min(0.3,0.1+(lv-1)*0.03);
-    let ct=!bm&&rnd>0.82;
-    let r=ct?18:(bm?14:15);
+    let bm=rnd<Math.min(0.28,0.1+(lv-1)*0.025);
+    let ct=!bm&&rnd>0.68;
+    let r=ct?17:(bm?14:15);
     bl.push({
       x:Math.random()*(600-r*2)+r,
       y:-r,
       r:r,
-      v:(Math.random()*0.7+1.4+(lv-1)*0.35)*(ct?1.25:1),
-      c:bm?'#ff2e63':(ct?'#ffb703':cl[Math.floor(Math.random()*5)]),
+      v:(Math.random()*0.7+1.4+(lv-1)*0.35)*(ct?1.15:1),
+      c:bm?'#ff2e63':(ct?'#ff9f1c':cl[Math.floor(Math.random()*5)]),
       bm:bm,
       ct:ct,
       ph:Math.random()*6.28
@@ -115,9 +146,7 @@ function drw(){
   x.fillStyle='#e94560';x.beginPath();x.roundRect(p.x,p.y,p.w,p.h,8);x.fill();
   bl.forEach(b=>{
     if(b.ct){
-      x.font='32px sans-serif';x.textAlign='center';x.textBaseline='middle';
-      x.fillText('🐱',b.x,b.y);
-      x.textBaseline='alphabetic';
+      drawCat(b.x,b.y,b.r);
     }else{
       x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.fillStyle=b.c;x.fill();
       if(b.bm){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(b.x-5,b.y-5);x.lineTo(b.x+5,b.y+5);x.moveTo(b.x+5,b.y-5);x.lineTo(b.x-5,b.y+5);x.stroke()}
@@ -134,7 +163,7 @@ function drw(){
     x.fillStyle='#fff';x.font='bold 34px sans-serif';x.textAlign='center';x.fillText('ЛОВЕЦ ШАРИКОВ',300,165);
     x.fillStyle='#4ecca3';x.beginPath();x.roundRect(200,220,200,56,12);x.fill();
     x.fillStyle='#0d0d15';x.font='bold 22px sans-serif';x.fillText('ИГРАТЬ',300,256);
-    x.fillStyle='#aaa';x.font='15px sans-serif';x.fillText('Ловите шары (+10), котиков (+20) и избегайте бомб',300,325);
+    x.fillStyle='#aaa';x.font='15px sans-serif';x.fillText('Ловите шары (+10), рыжих котиков (+20) и избегайте бомб',300,325);
   }
   if(lt>0&&st===1){x.fillStyle='#ffd369';x.font='bold 32px sans-serif';x.textAlign='center';x.fillText('УРОВЕНЬ '+lv+': '+w.n,300,240)}
   if(st===2){
